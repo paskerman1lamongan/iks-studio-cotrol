@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IKS Studio Control | Panel Pengurus IKS.PI Kera Sakti Sub Ranting MAN 1 Lamongan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/upload-studio.css" />
+  <style>
+    /* =========================================================
+       KEYFRAMES (30 ANIMASI STUDIO KONTROL)
+    ========================================================== */
+    @keyframes studioFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes topbarSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(221, 161, 20, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(221, 161, 20, 0);
+      }
+    }
+
+    @keyframes titleGoldSweep {
+      0% {
+        background-position: -180% 0;
+      }
+      100% {
+        background-position: 180% 0;
+      }
+    }
+
+    @keyframes statusBorderPulse {
+      0%, 100% {
+        border-color: rgba(221, 161, 20, 0.35);
+      }
+      50% {
+        border-color: rgba(221, 161, 20, 0.8);
+      }
+    }
+
+    @keyframes statusFlash {
+      0% {
+        background-color: rgba(221, 161, 20, 0.24);
+        transform: scale(0.992);
+      }
+      100% {
+        background-color: rgba(255, 255, 255, 0.92);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes dropIconFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes dropzoneBreath {
+      0%, 100% {
+        border-color: rgba(15, 23, 42, 0.22);
+      }
+      50% {
+        border-color: rgba(221, 161, 20, 0.7);
+      }
+    }
+
+    @keyframes queueSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes kpiNumberPop {
+      0% {
+        transform: scale(0.86);
+        color: #b45309;
+      }
+      65% {
+        transform: scale(1.08);
+      }
+      100% {
+        transform: scale(1);
+        color: #0f172a;
+      }
+    }
+
+    @keyframes btnShineSweep {
+      0% {
+        left: -75%;
+      }
+      100% {
+        left: 135%;
+      }
+    }
+
+    /* =========================================================
+       TOPBAR & BRAND ANIMATIONS (1 - 7)
+    ========================================================== */
+    .topbar {
+      backdrop-filter: blur(14px);
+      animation: topbarSlideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .topbar.is-scrolled {
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .brand-badge {
+      animation: pulseGold 2.8s infinite;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-badge:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .brand-title {
+      background: linear-gradient(90deg, #0f172a 0%, #0f172a 40%, #b45309 50%, #0f172a 60%, #0f172a 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      animation: titleGoldSweep 6.5s linear infinite;
+    }
+
+    .auth-bar > * {
+      animation: studioFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .auth-bar > *:nth-child(2) { animation-delay: 0.05s; }
+    .auth-bar > *:nth-child(3) { animation-delay: 0.1s; }
+    .auth-bar > *:nth-child(4) { animation-delay: 0.15s; }
+    .auth-bar > *:nth-child(5) { animation-delay: 0.2s; }
+
+    .studio-quick-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #0f172a;
+      background: rgba(221, 161, 20, 0.16);
+      border: 1px solid rgba(221, 161, 20, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-site-link:hover {
+      transform: translateY(-2px);
+      background: #DDA114;
+      box-shadow: 0 6px 14px rgba(221, 161, 20, 0.28);
+    }
+
+    /* =========================================================
+       NAVIGATION TABS ANIMATIONS (8 - 11)
+    ========================================================== */
+    .nav-tab-btn {
+      position: relative;
+      opacity: 0;
+      animation: studioFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .nav-tab-btn:nth-child(1) { animation-delay: 0.05s; }
+    .nav-tab-btn:nth-child(2) { animation-delay: 0.1s; }
+    .nav-tab-btn:nth-child(3) { animation-delay: 0.15s; }
+    .nav-tab-btn:nth-child(4) { animation-delay: 0.2s; }
+    .nav-tab-btn:nth-child(5) { animation-delay: 0.25s; }
+
+    .nav-tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-tab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-tab-btn.active {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(221, 161, 20, 0.26);
+    }
+
+    /* =========================================================
+       STATUS BAR & KPI STRIP ANIMATIONS (12 - 16)
+    ========================================================== */
+    .global-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(221, 161, 20, 0.45);
+      animation: studioFadeUp 0.35s ease both, statusBorderPulse 3.6s ease-in-out infinite;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .global-status-bar.is-updated {
+      animation: statusFlash 0.55s ease, statusBorderPulse 3.6s ease-in-out infinite;
+    }
+
+    .studio-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+
+    .studio-kpi-card {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 14px;
+      padding: 15px 17px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      opacity: 0;
+      animation: studioFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      cursor: pointer;
+    }
+
+    .studio-kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #b91c1c, #DDA114);
+      transform: scaleX(0.35);
+      transform-origin: left;
+      transition: transform 0.28s ease;
+    }
+
+    .studio-kpi-card:nth-child(1) { animation-delay: 0.06s; }
+    .studio-kpi-card:nth-child(2) { animation-delay: 0.12s; }
+    .studio-kpi-card:nth-child(3) { animation-delay: 0.18s; }
+    .studio-kpi-card:nth-child(4) { animation-delay: 0.24s; }
+
+    .studio-kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(221, 161, 20, 0.72);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    .studio-kpi-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .studio-kpi-num {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: #0f172a;
+      line-height: 1.15;
+      display: inline-block;
+    }
+
+    .studio-kpi-num.is-popping {
+      animation: kpiNumberPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .studio-kpi-label {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* =========================================================
+       SECTIONS, CARDS, DROPZONE & FORM ANIMATIONS (17 - 30)
+    ========================================================== */
+    .page-head {
+      animation: studioFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cms-section {
+      display: none;
+    }
+
+    .cms-section.active {
+      display: block;
+      animation: studioFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card {
+      border-radius: 16px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09);
+    }
+
+    .dropzone {
+      animation: dropzoneBreath 3.4s ease-in-out infinite;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      transform: scale(1.012);
+      border-color: #DDA114;
+      background-color: rgba(221, 161, 20, 0.06);
+    }
+
+    .drop-icon {
+      display: inline-block;
+      animation: dropIconFloat 2.4s ease-in-out infinite;
+    }
+
+    .mode-tab {
+      transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mode-tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    #photoModePane,
+    #videoModePane {
+      animation: studioFadeUp 0.28s ease;
+    }
+
+    .queue-list > * {
+      animation: queueSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .photo-preview-box {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed rgba(15, 23, 42, 0.18);
+    }
+
+    .photo-preview-box.show {
+      display: flex;
+      animation: studioFadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .photo-preview-box img {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: transform 0.24s ease;
+    }
+
+    .photo-preview-box:hover img {
+      transform: scale(1.08);
+    }
+
+    .photo-preview-info {
+      font-size: 0.78rem;
+      color: #475569;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea,
+    .mini-search-input {
+      transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.18s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus,
+    .mini-search-input:focus {
+      box-shadow: 0 0 0 3px rgba(221, 161, 20, 0.22);
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover::after {
+      animation: btnShineSweep 0.65s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1.5px);
+    }
+
+    .btn-ghost:hover {
+      transform: translateX(2px) translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .list-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mini-search-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+
+    .managed-row,
+    .managed-card {
+      animation: studioFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .managed-row:hover,
+    .managed-card:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar" id="studioTopbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-badge">IKS</div>
+        <div>
+          <p class="brand-title">IKS Studio Control</p>
+          <span class="brand-sub">Pusat Kendali Konten Website Utama &bull; IKS.PI Kera Sakti Sub Ranting MAN 1 Lamongan</span>
+        </div>
+      </div>
+
+      <div id="loggedOutBar" class="auth-bar">
+        <span class="auth-pill">Belum Login</span>
+        <input type="email" id="loginEmail" placeholder="Email pengurus" autocomplete="username" />
+        <input type="password" id="loginPass" placeholder="Sandi akun" autocomplete="current-password" />
+        <button type="button" class="btn btn-primary" id="loginBtn">Masuk</button>
+      </div>
+
+      <div id="loggedInBar" class="auth-bar" style="display:none;">
+        <span class="auth-pill ok" id="userBadge">Pengurus Aktif</span>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Beranda &nearr;</a>
+        <a href="pages/galeri.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Galeri &nearr;</a>
+        <a href="pages/berita.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Berita &nearr;</a>
+        <a href="pages/jadwal.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Jadwal &nearr;</a>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Navigasi Tab Utama Pengelolaan -->
+    <nav class="studio-nav" aria-label="Menu Pengelolaan Website">
+      <div class="studio-nav-inner">
+        <button type="button" class="nav-tab-btn active" data-section="sec-galeri">Galeri Foto &amp; Video</button>
+        <button type="button" class="nav-tab-btn" data-section="sec-kegiatan">Jadwal &amp; Kegiatan</button>
+        <button type="button" class="nav-tab-btn" data-section="sec-berita">Berita &amp; Info</button>
+        <button type="button" class="nav-tab-btn" data-section="sec-kontak">Kontak &amp; Pengaturan</button>
+        <button type="button" class="nav-tab-btn" data-section="sec-mitra">Logo Pendukung</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="global-status-bar" id="globalStatusBanner" aria-live="polite">
+      <span id="statusText">Silakan login akun pengurus untuk mengelola konten website utama Pasker MAN 1 Lamongan.</span>
+      <span class="studio-quick-links">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Buka Beranda</a>
+        <a href="pages/galeri.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Halaman Galeri</a>
+        <a href="pages/berita.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Halaman Berita</a>
+        <a href="pages/jadwal.html" target="_blank" rel="noopener noreferrer" class="quick-site-link">Halaman Jadwal</a>
+      </span>
+    </div>
+
+    <!-- Ringkasan Cepat Konten -->
+    <div class="studio-kpi-strip" aria-label="Ringkasan Data Konten">
+      <div class="studio-kpi-card" data-jump-section="sec-galeri">
+        <div class="studio-kpi-num" id="kpiGallery">0</div>
+        <div class="studio-kpi-label">Item Galeri</div>
+      </div>
+      <div class="studio-kpi-card" data-jump-section="sec-kegiatan">
+        <div class="studio-kpi-num" id="kpiKegiatan">0</div>
+        <div class="studio-kpi-label">Jadwal &amp; Kegiatan</div>
+      </div>
+      <div class="studio-kpi-card" data-jump-section="sec-berita">
+        <div class="studio-kpi-num" id="kpiBerita">0</div>
+        <div class="studio-kpi-label">Berita &amp; Info</div>
+      </div>
+      <div class="studio-kpi-card" data-jump-section="sec-mitra">
+        <div class="studio-kpi-num" id="kpiMitra">0</div>
+        <div class="studio-kpi-label">Logo Pendukung</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 1: GALERI FOTO & VIDEO (pages/galeri.html)
+    ========================================================== -->
+    <section class="cms-section active" id="sec-galeri">
+      <div class="page-head">
+        <h1>Kelola Galeri Foto &amp; Video</h1>
+        <p>Unggah foto dokumentasi latihan, sabuk, atau video (YouTube / Google Drive) untuk ditampilkan di halaman Galeri &amp; Beranda.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="photo">Upload Foto (File)</button>
+            <button type="button" class="mode-tab" data-mode="video">Tambah Video (YouTube / Drive)</button>
+          </div>
+
+          <div id="photoModePane">
+            <div class="dropzone" id="dropzone">
+              <div class="drop-icon">&uarr;</div>
+              <h2>Drag &amp; drop foto di sini, atau <span class="browse-link" id="browseLink">pilih file</span></h2>
+              <p>Mendukung JPG, PNG, dan WebP (maks. 3 MB per file sebelum kompresi otomatis). Multi-file didukung.</p>
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+              <button type="button" class="btn btn-primary" id="browseBtn">Browse Files</button>
+            </div>
+          </div>
+
+          <div id="videoModePane" style="display:none;">
+            <div class="video-box">
+              <div class="form-field">
+                <label for="videoUrlInput">Tautan Video (YouTube, YouTube Shorts, atau Google Drive)</label>
+                <div class="video-input-row">
+                  <input type="url" id="videoUrlInput" placeholder="https://www.youtube.com/watch?v=... atau https://drive.google.com/file/d/..." />
+                  <button type="button" class="btn btn-primary" id="addVideoQueueBtn">Tambah ke Antrean</button>
+                </div>
+                <small class="helper-note">Pastikan video YouTube berstatus Publik/Unlisted, atau Google Drive diatur &ldquo;Siapa saja yang memiliki link dapat melihat&rdquo;.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="queue-section">
+            <div class="queue-header">
+              <h3>Antrean Publikasi (<span id="queueCount">0</span> item)</h3>
+              <button type="button" class="btn btn-ghost btn-xs" id="clearQueueBtn">Bersihkan Antrean</button>
+            </div>
+            <div class="queue-list" id="queueList">
+              <p class="queue-empty">Belum ada foto atau video dalam antrean.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h2 class="panel-title">Upload Settings</h2>
+          <form id="publishForm">
+            <div class="form-field">
+              <label for="targetCategory">Kategori Album Galeri</label>
+              <select id="targetCategory">
+                <option value="Latihan Rutin" selected>Latihan Rutin</option>
+                <option value="Kejuaraan">Kejuaraan</option>
+                <option value="Kenaikan Tingkat">Kenaikan Tingkat &amp; Pengesahan</option>
+                <option value="Penampilan">Penampilan &amp; Demo</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="batchTitle">Judul Dokumentasi</label>
+              <input type="text" id="batchTitle" placeholder="Contoh: Latihan Gabungan &amp; Jurus Toya Pasker Manela" />
+            </div>
+
+            <div class="form-field">
+              <label for="batchCaption">Deskripsi / Catatan</label>
+              <textarea id="batchCaption" rows="3" placeholder="Catatan singkat kegiatan..."></textarea>
+            </div>
+
+            <div class="switch-row">
+              <span>Tampilkan langsung di website utama</span>
+              <input type="checkbox" id="publicVisible" checked />
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" class="btn btn-ghost" id="resetSettingsBtn">Reset</button>
+              <button type="submit" class="btn btn-primary" id="publishBtn">Upload ke Website Utama</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Daftar Galeri Terpublikasi (Untuk Hapus / Kelola) -->
+      <div class="card" style="margin-top:22px;">
+        <div class="queue-header">
+          <h3>Galeri Terpublikasi di Website Utama</h3>
+          <button type="button" class="btn btn-ghost btn-xs" id="refreshGalleryBtn">Muat Ulang</button>
+        </div>
+        <div class="list-tools-row">
+          <input type="search" class="mini-search-input" data-filter-target="#managedGalleryList" placeholder="Cari judul atau kategori galeri..." />
+        </div>
+        <div class="managed-grid" id="managedGalleryList"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: JADWAL & KEGIATAN (pages/jadwal.html)
+    ========================================================== -->
+    <section class="cms-section" id="sec-kegiatan">
+      <div class="page-head">
+        <h1>Kelola Jadwal Latihan &amp; Kegiatan</h1>
+        <p>Atur jadwal latihan rutin, fisik &amp; teknik, toya, UKT, atau agenda resmi untuk halaman Jadwal &amp; Kegiatan.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h2 class="panel-title">Tambah Jadwal / Agenda Kegiatan</h2>
+          <form id="kegiatanForm">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="kegCategory">Jenis Sesi / Kegiatan</label>
+                <select id="kegCategory" required>
+                  <option value="Latihan Rutin">Latihan Rutin</option>
+                  <option value="Fisik & Teknik">Fisik &amp; Teknik</option>
+                  <option value="Fisik & Toya">Fisik &amp; Toya</option>
+                  <option value="UKT & Pengesahan">UKT &amp; Pengesahan</option>
+                  <option value="Penampilan & Kejuaraan">Penampilan &amp; Kejuaraan</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="kegDate">Hari / Tanggal</label>
+                <input type="text" id="kegDate" placeholder="Contoh: Rabu / Sabtu / Minggu" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="kegTitle">Nama Agenda / Fokus Latihan</label>
+              <input type="text" id="kegTitle" placeholder="Contoh: Pemanasan, Kuda-Kuda &amp; Jurus Dasar" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="kegTime">Waktu Pelaksanaan</label>
+                <input type="text" id="kegTime" placeholder="Contoh: 15.30 - 17.15 WIB" required />
+              </div>
+              <div class="form-field">
+                <label for="kegLocation">Lokasi Latihan</label>
+                <input type="text" id="kegLocation" placeholder="Contoh: Halaman MAN 1 Lamongan" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="kegImageFile">Foto Keterangan / Poster Kegiatan (Opsional)</label>
+              <input type="file" id="kegImageFile" accept="image/jpeg,image/png,image/webp" data-preview="kegImagePreview" />
+              <div class="photo-preview-box" id="kegImagePreview"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="kegDesc">Materi &amp; Perlengkapan Latihan</label>
+              <textarea id="kegDesc" rows="3" placeholder="Perlengkapan yang dibawa (sakral/sabuk/toya) atau target sesi..."></textarea>
+            </div>
+
+            <div class="panel-actions">
+              <button type="submit" class="btn btn-primary">Simpan Jadwal / Kegiatan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="queue-header">
+            <h3>Daftar Jadwal &amp; Kegiatan Tersimpan</h3>
+            <button type="button" class="btn btn-ghost btn-xs" id="refreshKegiatanBtn">Muat Ulang</button>
+          </div>
+          <div class="list-tools-row">
+            <input type="search" class="mini-search-input" data-filter-target="#managedKegiatanList" placeholder="Cari jadwal, hari, atau lokasi..." />
+          </div>
+          <div class="managed-list" id="managedKegiatanList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: BERITA & INFO (pages/berita.html)
+    ========================================================== -->
+    <section class="cms-section" id="sec-berita">
+      <div class="page-head">
+        <h1>Kelola Berita &amp; Info</h1>
+        <p>Publikasikan pengumuman resmi, info latihan, liputan kegiatan, dan warta ke halaman Berita &amp; Info.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h2 class="panel-title">Tulis Berita / Pengumuman</h2>
+          <form id="beritaForm">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="berCategory">Kategori</label>
+                <select id="berCategory" required>
+                  <option value="Pengumuman">Pengumuman</option>
+                  <option value="Info Latihan">Info Latihan</option>
+                  <option value="Kegiatan">Kegiatan</option>
+                  <option value="Liputan">Liputan</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="berAuthor">Sumber / Penulis</label>
+                <input type="text" id="berAuthor" value="Sub Ranting Manela" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="berTitle">Judul Berita</label>
+              <input type="text" id="berTitle" placeholder="Contoh: Pendaftaran Siswa Ekstrakurikuler IKS.PI Kera Sakti" required />
+            </div>
+
+            <div class="form-field">
+              <label for="berImageFile">Foto Keterangan / Ilustrasi Berita (Opsional)</label>
+              <input type="file" id="berImageFile" accept="image/jpeg,image/png,image/webp" data-preview="berImagePreview" />
+              <div class="photo-preview-box" id="berImagePreview"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="berExcerpt">Ringkasan Singkat (Tampil di Kartu Berita)</label>
+              <textarea id="berExcerpt" rows="2" placeholder="Ringkasan 1-2 kalimat..." required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="berContent">Isi Berita Lengkap</label>
+              <textarea id="berContent" rows="5" placeholder="Tulis isi pengumuman atau berita secara lengkap..." required></textarea>
+            </div>
+
+            <div class="panel-actions">
+              <button type="submit" class="btn btn-primary">Publikasikan Berita</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="queue-header">
+            <h3>Daftar Berita Terpublikasi</h3>
+            <button type="button" class="btn btn-ghost btn-xs" id="refreshBeritaBtn">Muat Ulang</button>
+          </div>
+          <div class="list-tools-row">
+            <input type="search" class="mini-search-input" data-filter-target="#managedBeritaList" placeholder="Cari judul atau kategori berita..." />
+          </div>
+          <div class="managed-list" id="managedBeritaList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: KONTAK & PENGATURAN WEBSITE
+    ========================================================== -->
+    <section class="cms-section" id="sec-kontak">
+      <div class="page-head">
+        <h1>Kontak Sekretariat &amp; Pengaturan Umum</h1>
+        <p>Perbarui kontak resmi, tautan media sosial (YouTube, TikTok, Instagram, Facebook), teks berjalan, dan status pendaftaran di website utama.</p>
+      </div>
+
+      <div class="card" style="max-width:820px;">
+        <h2 class="panel-title">Informasi Resmi Sub Ranting</h2>
+        <form id="settingsForm">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="setEmail">Email Resmi Sekretariat</label>
+              <input type="email" id="setEmail" placeholder="pasker.man1lamongan@sch.id" required />
+            </div>
+            <div class="form-field">
+              <label for="setWhatsapp">Nomor WhatsApp (Format 628...)</label>
+              <input type="text" id="setWhatsapp" placeholder="628xxxxxxxxxx" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="setInstagram">URL Instagram Resmi</label>
+              <input type="url" id="setInstagram" placeholder="https://www.instagram.com/paskermanela" required />
+            </div>
+            <div class="form-field">
+              <label for="setYoutube">URL YouTube Resmi</label>
+              <input type="url" id="setYoutube" placeholder="https://www.youtube.com/@paskermanela" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="setTiktok">URL TikTok Resmi</label>
+              <input type="url" id="setTiktok" placeholder="https://www.tiktok.com/@paskermanela" />
+            </div>
+            <div class="form-field">
+              <label for="setFacebook">URL Facebook Resmi</label>
+              <input type="url" id="setFacebook" placeholder="https://www.facebook.com/paskermanela" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="setAddress">Alamat Sekretariat</label>
+              <input type="text" id="setAddress" placeholder="Jl. Veteran No. 43, Lamongan, Jawa Timur" required />
+            </div>
+            <div class="form-field">
+              <label for="setHours">Jam Layanan / Jadwal Sekretariat</label>
+              <input type="text" id="setHours" placeholder="Rabu, Sabtu &amp; Minggu • Sore / Pagi Latihan" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="setAnnouncementBar">Teks Berjalan / Pengumuman Beranda</label>
+            <input type="text" id="setAnnouncementBar" placeholder="Selamat datang di profil IKS.PI SUB MAN 1 LAMONGAN • Jien Sho! • Keempat Penjuru Kita Mencari Saudara" />
+          </div>
+
+          <div class="switch-row">
+            <span>Buka Pendaftaran Siswa Baru (Tombol Gabung Latihan)</span>
+            <input type="checkbox" id="setRecruitmentOpen" checked />
+          </div>
+
+          <div class="panel-actions">
+            <button type="submit" class="btn btn-primary">Simpan Perubahan Pengaturan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: LOGO PENDUKUNG / INSTANSI BERGERAK
+    ========================================================== -->
+    <section class="cms-section" id="sec-mitra">
+      <div class="page-head">
+        <h1>Logo Pendukung &amp; Instansi Bergerak</h1>
+        <p>Unggah atau hapus logo yang tampil pada barisan logo bergerak di halaman beranda website utama.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h2 class="panel-title">Upload Logo Baru</h2>
+          <form id="mitraForm">
+            <div class="form-field">
+              <label for="mitraName">Nama Logo / Instansi</label>
+              <input type="text" id="mitraName" placeholder="Contoh: MAN 1 Lamongan" required />
+            </div>
+            <div class="form-field">
+              <label for="mitraLogoFile">File Logo (PNG / JPG / WebP)</label>
+              <input type="file" id="mitraLogoFile" accept="image/png,image/jpeg,image/webp" data-preview="mitraImagePreview" required />
+              <div class="photo-preview-box" id="mitraImagePreview"></div>
+            </div>
+            <div class="panel-actions">
+              <button type="submit" class="btn btn-primary">Simpan &amp; Tampilkan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="queue-header">
+            <h3>Logo Aktif di Beranda</h3>
+            <button type="button" class="btn btn-ghost btn-xs" id="refreshMitraBtn">Muat Ulang</button>
+          </div>
+          <div class="list-tools-row">
+            <input type="search" class="mini-search-input" data-filter-target="#managedMitraList" placeholder="Cari nama logo pendukung..." />
+          </div>
+          <div class="managed-grid" id="managedMitraList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function enhanceStudioUi() {
+      const topbar = document.getElementById("studioTopbar");
+      const statusBanner = document.getElementById("globalStatusBanner");
+      const statusTextEl = document.getElementById("statusText");
+      const quickLinksEl = statusBanner?.querySelector(".studio-quick-links");
+
+      if (topbar) {
+        const onScroll = () => {
+          topbar.classList.toggle("is-scrolled", window.scrollY > 10);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+
+      if (statusBanner && statusTextEl) {
+        const observer = new MutationObserver(() => {
+          const currentText = Array.from(statusBanner.childNodes)
+            .filter((node) => node !== statusTextEl && node !== quickLinksEl)
+            .map((node) => node.textContent || "")
+            .join("")
+            .trim();
+          if (currentText && statusTextEl.textContent !== currentText) {
+            statusTextEl.textContent = currentText;
+            statusBanner.classList.remove("is-updated");
+            void statusBanner.offsetWidth;
+            statusBanner.classList.add("is-updated");
+          }
+        });
+        observer.observe(statusBanner, { childList: true, characterData: true, subtree: true });
+      }
+
+      document.querySelectorAll("[data-jump-section]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const targetId = card.getAttribute("data-jump-section");
+          const tabBtn = document.querySelector(`.nav-tab-btn[data-section="${targetId}"]`);
+          tabBtn?.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll('input[type="file"][data-preview]').forEach((input) => {
+        const boxId = input.getAttribute("data-preview");
+        const box = document.getElementById(boxId);
+        input.addEventListener("change", () => {
+          const file = input.files && input.files[0];
+          if (!box) return;
+          if (!file) {
+            box.classList.remove("show");
+            box.innerHTML = "";
+            return;
+          }
+          const url = URL.createObjectURL(file);
+          const kb = (file.size / 1024).toFixed(0);
+          box.innerHTML = `
+            <img src="${url}" alt="Pratinjau ${file.name}" />
+            <div class="photo-preview-info">
+              <strong>${file.name}</strong><br />
+              <span>${kb} KB &bull; Siap dikompres otomatis</span>
+            </div>
+          `;
+          box.classList.add("show");
+        });
+      });
+
+      document.querySelectorAll("form").forEach((form) => {
+        form.addEventListener("reset", () => {
+          form.querySelectorAll(".photo-preview-box").forEach((box) => {
+            box.classList.remove("show");
+            box.innerHTML = "";
+          });
+        });
+      });
+
+      document.querySelectorAll(".mini-search-input[data-filter-target]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const queryVal = input.value.trim().toLowerCase();
+          const container = document.querySelector(input.getAttribute("data-filter-target"));
+          if (!container) return;
+          const items = container.querySelectorAll(".managed-row, .managed-card");
+          items.forEach((el) => {
+            const match = !queryVal || (el.textContent || "").toLowerCase().includes(queryVal);
+            el.style.display = match ? "" : "none";
+          });
+        });
+      });
+
+      function updateKpis() {
+        const setNum = (id, selector) => {
+          const el = document.getElementById(id);
+          const list = document.querySelector(selector);
+          if (!el || !list) return;
+          const nextVal = String(list.querySelectorAll(".managed-row, .managed-card").length);
+          if (el.textContent !== nextVal) {
+            el.textContent = nextVal;
+            el.classList.remove("is-popping");
+            void el.offsetWidth;
+            el.classList.add("is-popping");
+          }
+        };
+        setNum("kpiGallery", "#managedGalleryList");
+        setNum("kpiKegiatan", "#managedKegiatanList");
+        setNum("kpiBerita", "#managedBeritaList");
+        setNum("kpiMitra", "#managedMitraList");
+      }
+
+      ["#managedGalleryList", "#managedKegiatanList", "#managedBeritaList", "#managedMitraList"].forEach((sel) => {
+        const target = document.querySelector(sel);
+        if (!target) return;
+        new MutationObserver(updateKpis).observe(target, { childList: true });
+      });
+    })();
+  </script>
+  <script type="module" src="js/control-studio.js"></script>
+</body>
+</html>
